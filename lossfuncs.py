@@ -23,3 +23,21 @@ class CrossEntropyLoss(LossFunction):
 
         return np.mean(loss)
 
+class RMSELoss(LossFunction):
+    def __init__(self, y_true, y_pred):
+        super().__init__(y_true, y_pred, self.rmse)
+
+    def rmse(self, y_true, y_pred):
+        return np.sqrt(np.mean((y_true - y_pred) ** 2))
+
+class HuberLoss(LossFunction):
+    def __init__(self, y_true, y_pred, delta=1.0):
+        super().__init__(y_true, y_pred, self.huber)
+        self.delta = delta
+
+    def huber(self, y_true, y_pred):
+        error = y_true - y_pred
+        is_small_error = np.abs(error) <= self.delta
+        squared_loss = 0.5 * error ** 2
+        linear_loss = self.delta * (np.abs(error) - 0.5 * self.delta)
+        return np.mean(np.where(is_small_error, squared_loss, linear_loss))

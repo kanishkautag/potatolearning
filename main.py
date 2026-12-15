@@ -9,6 +9,5 @@ def main():
         print("y_true: ",y_true[i]," y_pred: ",y_pred[i])
         loss=CrossEntropyLoss(y_true[i], y_pred[i])
         print(loss.loss())
-
 if __name__ == "__main__":
     main()
